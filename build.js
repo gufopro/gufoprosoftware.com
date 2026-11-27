@@ -32,6 +32,7 @@ const GAMES = [{
   specs: [["Tür", "Bulmaca · Mantık"], ["Platform", "Android (iOS yakında)"], ["Fiyat", "Ücretsiz (isteğe bağlı reklamlı)"], ["Yaş sınırı", "PEGI 3"], ["Diller", "8 dil"], ["Paket", "com.gufo.civcivkurtar"]],
 }];
 
+const CSSV = require("crypto").createHash("md5").update(fs.readFileSync("src/site.css")).digest("hex").slice(0, 8);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const fmtDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 
@@ -54,7 +55,7 @@ function layout({ title, desc = SITE.desc, url, nav, body, image = "/img/civciv-
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=${CSSV}">
 </head>
 <body>
 <header class="gnav"><div class="wrap">
