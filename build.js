@@ -32,6 +32,28 @@ const GAMES = [{
   specs: [["Tür", "Bulmaca · Mantık"], ["Platform", "Android (iOS yakında)"], ["Fiyat", "Ücretsiz (isteğe bağlı reklamlı)"], ["Yaş sınırı", "PEGI 3"], ["Diller", "8 dil"], ["Paket", "com.gufo.civcivkurtar"]],
 }];
 
+
+const APPS = [{
+  slug: "dijital-adisyon",
+  name: "Dijital Adisyon",
+  tagline: "İnternetsiz kafe ve restoran adisyonu. Aylık abonelik yok.",
+  short: "Masalar, siparişler, hesap bölme, gün sonu ve raporlar. Garsonlar kendi telefonundan ücretsiz sipariş girer. 14 gün ücretsiz dene, beğenirsen tek seferlik ödemeyle ömür boyu kullan.",
+  icon: "/img/dijital-adisyon-ikon.png",
+  gallery: [1, 2, 4, 5, 6, 7].map(i => `/img/dijital-adisyon-tablet-${i}.jpg`),
+  phones: [1, 3, 7, 8].map(i => `/img/dijital-adisyon-telefon-${i}.jpg`),
+  play: "", // Play Store link once live: https://play.google.com/store/apps/details?id=com.gufopro.dijitaladisyon
+  chips: ["Kafe & Restoran", "14 gün ücretsiz", "Abonelik yok", "İnternet gerekmez", "TR · EN · DE"],
+  feats: [
+    ["✓", "Adisyonlarını dijital tut. Masalar, siparişler ve hesaplar tek ekranda."],
+    ["÷", "Hesabı dilediğin gibi böl: ürün bazlı, serbest tutar ya da eşit bölme. Fazla tahsilat imkânsız."],
+    ["0 ₺", "Garson uygulaması ücretsiz. Garsonlar kendi telefonundan sipariş girer, sipariş anında kasaya düşer."],
+    ["+", "Görselli menü ve ürüne özel ekstralar (şurup, süt, sos…)."],
+    ["3", "rapor türü: günlük, haftalık, aylık. Nakit, kart, ikram ve en çok satanlar."],
+    ["0", "internet gerekir. Bütün veriler kendi cihazında kalır, bağlantı kopsa da çalışır."],
+  ],
+  specs: [["Kategori", "İş · Kafe ve restoran"], ["Platform", "Android telefon ve tablet (iPhone ve iPad yakında)"], ["Fiyat", "14 gün ücretsiz, sonra tek seferlik 199 TL"], ["Garson uygulaması", "Ücretsiz"], ["Diller", "Türkçe, İngilizce, Almanca"], ["Paket", "com.gufopro.dijitaladisyon"]],
+}];
+
 const CSSV = require("crypto").createHash("md5").update(fs.readFileSync("src/site.css")).digest("hex").slice(0, 8);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const fmtDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
@@ -61,18 +83,19 @@ function layout({ title, desc = SITE.desc, url, nav, body, image = "/img/civciv-
 <header class="gnav"><div class="wrap">
   <a class="logo" href="/" aria-label="GufoPro Software ana sayfa">${G()}<span>GufoPro</span></a>
   <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
-  <nav id="nav">${L("/oyunlar/", "Oyunlar", "games")}${L("/oyunlar/civciv-kurtar/", "Civciv Kurtar", "civciv")}${L("/haberler/", "Haberler", "news")}${L("/hakkimizda/", "Hakkımızda", "about")}${L("/iletisim/", "İletişim", "contact")}</nav>
+  <nav id="nav">${L("/oyunlar/", "Oyunlar", "games")}${L("/uygulamalar/", "Uygulamalar", "apps")}${L("/oyunlar/civciv-kurtar/", "Civciv Kurtar", "civciv")}${L("/haberler/", "Haberler", "news")}${L("/hakkimizda/", "Hakkımızda", "about")}${L("/iletisim/", "İletişim", "contact")}</nav>
 </div></header>
 ${subnav}
 <main>
 ${body}
 </main>
 <footer><div class="wrap">
-  <p class="note">Oyunlarımız ücretsizdir; reklam izlemek her zaman isteğe bağlıdır. Google Play ve Google Play logosu Google LLC'nin ticari markalarıdır.</p>
+  <p class="note">Oyunlarımız ücretsizdir; reklam izlemek her zaman isteğe bağlıdır. Uygulamalarımız reklamsızdır. Google Play ve Google Play logosu Google LLC'nin ticari markalarıdır.</p>
   <div class="cols">
     <div><h4>Keşfet</h4><ul><li><a href="/oyunlar/">Oyunlar</a></li><li><a href="/haberler/">Haberler</a></li></ul></div>
     <div><h4>Oyunlar</h4><ul>${GAMES.map(g => `<li><a href="/oyunlar/${g.slug}/">${esc(g.name)}</a></li>`).join("")}</ul></div>
-    <div><h4>Yasal</h4><ul>${GAMES.map(g => `<li><a href="/oyunlar/${g.slug}/gizlilik/">${esc(g.name)} gizlilik</a></li>`).join("")}</ul></div>
+    <div><h4>Uygulamalar</h4><ul>${APPS.map(a => `<li><a href="/uygulamalar/${a.slug}/">${esc(a.name)}</a></li>`).join("")}</ul></div>
+    <div><h4>Yasal</h4><ul>${GAMES.map(g => `<li><a href="/oyunlar/${g.slug}/gizlilik/">${esc(g.name)} gizlilik</a></li>`).join("")}${APPS.map(a => `<li><a href="/uygulamalar/${a.slug}/gizlilik/">${esc(a.name)} gizlilik</a></li>`).join("")}</ul></div>
     <div><h4>GufoPro</h4><ul><li><a href="/hakkimizda/">Hakkımızda</a></li><li><a href="/iletisim/">İletişim</a></li></ul></div>
   </div>
   <div class="legal"><span>Telif hakkı © ${new Date().getFullYear()} ${SITE.legal}. Tüm hakları saklıdır.</span><span class="brand">${G()}GufoPro Software · Türkiye</span></div>
@@ -121,7 +144,7 @@ pages["index.html"] = layout({ url: "/", nav: "home", body: `
     <div class="phones"><img src="/img/civciv-tanitim-1.jpg" alt="" loading="lazy"><img src="/img/civciv-tanitim-3.jpg" alt="" loading="lazy"><img src="/img/civciv-tanitim-6.jpg" alt="" loading="lazy"></div>
   </section>
   <div class="half">
-    <section class="tile"><div class="icon">📱</div><h2>Mobil uygulamalar</h2><p class="sub">Android ve iOS için hızlı, sade ve kullanışlı uygulamalar.</p><div class="ctas"><a class="more" href="/iletisim/">Teklif alın</a></div><div class="glyph">⚡️</div></section>
+    <section class="tile"><img src="/img/dijital-adisyon-ikon.png" alt="" width="86" height="86" style="width:86px;border-radius:20px;margin:0 auto 18px"><h2>Dijital Adisyon</h2><p class="sub">İnternetsiz kafe adisyonu. Abonelik yok.</p><div class="ctas"><a class="more" href="/uygulamalar/dijital-adisyon/">Daha fazla bilgi</a></div><div class="img"><img src="/img/dijital-adisyon-tablet-1.jpg" alt="Dijital Adisyon masa ekranı" loading="lazy" style="border-radius:14px 14px 0 0"></div></section>
     <section class="tile black"><div class="icon" style="background:#1d1d1f">🧩</div><h2>Mobil oyunlar</h2><p class="sub" style="color:#a1a1a6">Öğrenmesi kolay, bırakması zor bulmaca ve beceri oyunları.</p><div class="ctas"><a class="more" href="/oyunlar/">Oyunlar</a></div><div class="glyph">🐣</div></section>
   </div>
   <div class="half">
@@ -176,6 +199,49 @@ pages["oyunlar/civciv-kurtar/gizlilik/index.html"] = layout({ title: "Civciv Kur
   desc: "Civciv Kurtar: Zeka Bulmacası gizlilik politikası (Türkçe ve İngilizce).", body: `
 <div class="wrap"><div class="phead"><p class="eyebrow">Gizlilik · Privacy</p><h1>Gizlilik Politikası</h1></div>
 <div class="prose">${marked.parse(fs.readFileSync("content/gizlilik-civciv-kurtar.md", "utf8")).replace(/class="btn btn-ghost"/g, 'class="btn ghost"')}</div></div>` });
+
+
+// Apps list
+const appPlay = (a, cls = "btn") => a.play ? `<a class="${cls}" href="${a.play}" rel="noopener">Google Play'den indir</a>` : `<span class="${cls}" aria-disabled="true">Yakında Google Play'de</span>`;
+pages["uygulamalar/index.html"] = layout({ title: "Uygulamalar", url: "/uygulamalar/", nav: "apps", desc: "GufoPro Software tarafından geliştirilen mobil uygulamalar.", image: "/img/dijital-adisyon-tanitim.jpg", body: `
+<div class="wrap"><div class="phead"><p class="eyebrow">Uygulamalar</p><h1>İşinizi kolaylaştıran uygulamalar.</h1><p>Sade, hızlı, reklamsız. İnternet olmadan da çalışır.</p></div></div>
+<div class="tiles">${APPS.map(a => `<section class="tile"><img src="${a.icon}" alt="" style="width:110px;border-radius:26px;margin:0 auto 18px"><h2>${esc(a.name)}</h2><p class="sub">${esc(a.tagline)}</p><div class="ctas"><a class="more" href="/uygulamalar/${a.slug}/">Daha fazla bilgi</a></div><div class="img"><img src="/img/dijital-adisyon-tanitim.jpg" alt="" loading="lazy" style="border-radius:18px 18px 0 0"></div></section>`).join("")}</div>
+<div style="height:60px"></div>` });
+
+for (const a of APPS) {
+  const sub = `<div class="subnav"><div class="wrap"><strong>${esc(a.name)}</strong><div class="sp"><a href="/uygulamalar/${a.slug}/gizlilik/">Gizlilik</a>${appPlay(a, "btn sm")}</div></div></div>`;
+  pages[`uygulamalar/${a.slug}/index.html`] = layout({ title: `${a.name} – İnternetsiz kafe ve restoran adisyonu`, url: `/uygulamalar/${a.slug}/`, nav: "apps", desc: a.short, image: "/img/dijital-adisyon-tanitim.jpg", subnav: sub, body: `
+<section class="prod"><div class="wrap">
+  <img class="appicon" src="${a.icon}" alt="${esc(a.name)} simgesi" width="132" height="132">
+  <h1>${esc(a.name)}</h1>
+  <p class="tag">${esc(a.tagline)}</p>
+  <div class="badges">${a.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>
+  <div class="ctas">${appPlay(a)}<a class="more" href="#garson">Garson uygulaması</a></div>
+</div>
+<div class="gallery wide" aria-label="Tablet ekran görüntüleri">${a.gallery.map((s, i) => `<img src="${s}" alt="${esc(a.name)} tablet ekranı ${i + 1}" loading="lazy" width="1440" height="900">`).join("")}</div>
+</section>
+<section class="section alt"><div class="wrap">
+  <h2 class="big">Kâğıt adisyona <span class="grad">son.</span></h2>
+  <p class="intro">${esc(a.short)}</p>
+  <div class="feat">${a.feats.map(([b, t]) => `<div><b class="g">${b}</b><span>${t}</span></div>`).join("")}</div>
+</div></section>
+<section class="section" id="garson"><div class="wrap">
+  <h2 class="big">Garsonlar kendi telefonundan <span class="grad">sipariş girsin.</span></h2>
+  <p class="intro">Garson uygulaması ücretsiz. Kasadaki kare kodu okutup eşleşin; siparişler internet olmadan, aynı Wi‑Fi üzerinden anında kasaya düşer. Lisans sadece kasada, bütün ekip tek ücretle kullanır.</p>
+</div>
+<div class="gallery" aria-label="Telefon ekran görüntüleri">${a.phones.map((s, i) => `<img src="${s}" alt="${esc(a.name)} telefon ekranı ${i + 1}" loading="lazy" width="540" height="960">`).join("")}</div>
+</section>
+<section class="section alt"><div class="wrap">
+  <h2 class="big">Aylık abonelik yok. <span class="grad">Ömür boyu tek ücret.</span></h2>
+  <p class="intro">14 gün bütün özellikleri ücretsiz dene. Beğenirsen sadece bir kere 199 TL öde, uygulama ömür boyu senin olsun.</p>
+  <div class="specs">${a.specs.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("")}<div><span>Destek</span><span>${SITE.email}</span></div><div><span>Gizlilik</span><span><a href="/uygulamalar/${a.slug}/gizlilik/">Gizlilik politikası</a></span></div></div>
+  <p class="intro" style="font-size:15px;margin-top:28px">Dijital Adisyon fiş/fatura yazdırmaz, yazar kasa veya ÖKC yerine geçmez.</p>
+</div></section>` });
+  pages[`uygulamalar/${a.slug}/gizlilik/index.html`] = layout({ title: `${a.name} Gizlilik Politikası / Privacy Policy`, url: `/uygulamalar/${a.slug}/gizlilik/`, nav: "apps",
+    desc: `${a.name} gizlilik politikası (Türkçe, İngilizce, Almanca).`, body: `
+<div class="wrap"><div class="phead"><p class="eyebrow">Gizlilik · Privacy · Datenschutz</p><h1>Gizlilik Politikası</h1></div>
+<div class="prose">${marked.parse(fs.readFileSync(`content/gizlilik-${a.slug}.md`, "utf8")).replace(/class="btn btn-ghost"/g, 'class="btn ghost"')}</div></div>` });
+}
 
 // News
 pages["haberler/index.html"] = layout({ title: "Haberler", url: "/haberler/", nav: "news", desc: "GufoPro Software'den oyun ve uygulama duyuruları.", body: `

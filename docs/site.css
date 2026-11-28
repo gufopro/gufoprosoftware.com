@@ -164,3 +164,4 @@ footer a:hover{color:var(--ink)}
 footer .legal{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding-top:16px}
 footer .legal .brand{display:flex;align-items:center;gap:8px;color:var(--ink)}
 footer .legal .brand svg{width:16px;height:16px}
+.gallery.wide img{width:min(78vw,560px);border-radius:18px}
