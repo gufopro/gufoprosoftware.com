@@ -51,7 +51,7 @@ const APPS = [{
     ["3", "rapor türü: günlük, haftalık, aylık. Nakit, kart, ikram ve en çok satanlar."],
     ["0", "internet gerekir. Bütün veriler kendi cihazında kalır, bağlantı kopsa da çalışır."],
   ],
-  specs: [["Kategori", "İş · Kafe ve restoran"], ["Platform", "Android telefon ve tablet (iPhone ve iPad yakında)"], ["Fiyat", "14 gün ücretsiz, sonra tek seferlik 199 TL"], ["Garson uygulaması", "Ücretsiz"], ["Diller", "Türkçe, İngilizce, Almanca"], ["Paket", "com.gufopro.dijitaladisyon"]],
+  specs: [["Kategori", "İş · Kafe ve restoran"], ["Platform", "Android telefon ve tablet (iPhone ve iPad yakında)"], ["Fiyat", "14 gün ücretsiz, sonra tek seferlik 249 TL"], ["Garson uygulaması", "Ücretsiz"], ["Diller", "Türkçe, İngilizce, Almanca"], ["Paket", "com.gufopro.dijitaladisyon"]],
 }];
 
 const CSSV = require("crypto").createHash("md5").update(fs.readFileSync("src/site.css")).digest("hex").slice(0, 8);
@@ -233,7 +233,7 @@ for (const a of APPS) {
 </section>
 <section class="section alt"><div class="wrap">
   <h2 class="big">Aylık abonelik yok. <span class="grad">Ömür boyu tek ücret.</span></h2>
-  <p class="intro">14 gün bütün özellikleri ücretsiz dene. Beğenirsen sadece bir kere 199 TL öde, uygulama ömür boyu senin olsun.</p>
+  <p class="intro">14 gün bütün özellikleri ücretsiz dene. Beğenirsen sadece bir kere 249 TL öde, uygulama ömür boyu senin olsun.</p>
   <div class="specs">${a.specs.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("")}<div><span>Destek</span><span>${SITE.email}</span></div><div><span>Gizlilik</span><span><a href="/uygulamalar/${a.slug}/gizlilik/">Gizlilik politikası</a></span></div></div>
   <p class="intro" style="font-size:15px;margin-top:28px">Dijital Adisyon fiş/fatura yazdırmaz, yazar kasa veya ÖKC yerine geçmez.</p>
 </div></section>` });
