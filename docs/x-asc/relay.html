@@ -1,5 +1,0 @@
-<!doctype html><meta charset="utf-8"><script>
-(async()=>{const q=new URLSearchParams(location.search).get('f')||'';const files=q.split(',').filter(Boolean);
-for(const f of files){try{const r=await fetch(f,{cache:'no-store'});const b=await r.arrayBuffer();parent.postMessage({relay:1,name:f.split('/').pop(),buf:b,status:r.status},'*',[b]);}catch(e){parent.postMessage({relay:1,name:f,err:String(e)},'*');}}
-parent.postMessage({relay:1,done:files.length},'*');})();
-</script>
