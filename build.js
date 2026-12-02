@@ -18,8 +18,8 @@ const G = (cls = "") => `<svg class="${cls}" viewBox="90 90 332 332" aria-hidden
 
 const GAMES = [{
   slug: "civciv-kurtar",
-  name: "Civciv Kurtar",
-  full: "Civciv Kurtar: Zeka Bulmacası",
+  name: "Civcivleri Kurtar",
+  full: "Civcivleri Kurtar: Zeka Oyunu",
   tagline: "Tilkilere yakalanmadan bütün civcivleri kurtar.",
   short: "Şansa değil mantığa dayanan renkli bir zekâ bulmacası. Ücretsiz, sonsuz bölüm, her gün yeni turnuva.",
   icon: "/img/civciv-kurtar-ikon.png",
@@ -101,7 +101,7 @@ function layout({ title, desc = SITE.desc, url, nav, body, image = "/img/civciv-
 <header class="gnav"><div class="wrap">
   <a class="logo" href="/" aria-label="GufoPro Software ana sayfa">${G()}<span>GufoPro</span></a>
   <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
-  <nav id="nav">${L("/oyunlar/", "Oyunlar", "games")}${L("/uygulamalar/", "Uygulamalar", "apps")}${L("/oyunlar/civciv-kurtar/", "Civciv Kurtar", "civciv")}${L("/haberler/", "Haberler", "news")}${L("/hakkimizda/", "Hakkımızda", "about")}${L("/iletisim/", "İletişim", "contact")}</nav>
+  <nav id="nav">${L("/oyunlar/", "Oyunlar", "games")}${L("/uygulamalar/", "Uygulamalar", "apps")}${L("/oyunlar/civciv-kurtar/", "Civcivleri Kurtar", "civciv")}${L("/haberler/", "Haberler", "news")}${L("/hakkimizda/", "Hakkımızda", "about")}${L("/iletisim/", "İletişim", "contact")}</nav>
 </div></header>
 ${subnav}
 <main>
@@ -157,7 +157,7 @@ pages["index.html"] = layout({ url: "/", nav: "home", body: `
   <h1>Akıllı oyunlar.<br><span class="grad">İşe yarayan yazılımlar.</span></h1>
   <p class="lead">Mobil oyunlar, mobil uygulamalar ve web yazılımları tasarlıyor, geliştiriyor ve yayınlıyoruz.</p>
   <div class="ctas"><a class="more" href="/oyunlar/">Oyunlarımızı keşfedin</a><a class="more" href="/iletisim/">Projeniz için yazın</a></div>
-  <div class="art"><img src="/img/civciv-yatay-1.jpg" alt="Civciv Kurtar oyun ekranı ve bölüm tahtaları" width="1600" height="900"></div>
+  <div class="art"><img src="/img/civciv-yatay-1.jpg" alt="Civcivleri Kurtar oyun ekranı ve bölüm tahtaları" width="1600" height="900"></div>
 </section>
 
 <div class="tiles" style="margin-top:12px">
@@ -228,8 +228,8 @@ for (const g of GAMES) {
   <div class="specs">${g.specs.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("")}<div><span>Destek ve veri silme</span><span>${SITE.email}</span></div><div><span>Gizlilik</span><span><a href="/oyunlar/${g.slug}/gizlilik/">Gizlilik politikası</a></span></div></div>
 </div></section>` });
 }
-pages["oyunlar/civciv-kurtar/gizlilik/index.html"] = layout({ title: "Civciv Kurtar Gizlilik Politikası / Privacy Policy", url: "/oyunlar/civciv-kurtar/gizlilik/", nav: "civciv",
-  desc: "Civciv Kurtar: Zeka Bulmacası gizlilik politikası (Türkçe ve İngilizce).", body: `
+pages["oyunlar/civciv-kurtar/gizlilik/index.html"] = layout({ title: "Civcivleri Kurtar Gizlilik Politikası / Privacy Policy", url: "/oyunlar/civciv-kurtar/gizlilik/", nav: "civciv",
+  desc: "Civcivleri Kurtar: Zeka Oyunu gizlilik politikası (Türkçe ve İngilizce).", body: `
 <div class="wrap"><div class="phead"><p class="eyebrow">Gizlilik · Privacy</p><h1>Gizlilik Politikası</h1></div>
 <div class="prose">${marked.parse(fs.readFileSync("content/gizlilik-civciv-kurtar.md", "utf8")).replace(/class="btn btn-ghost"/g, 'class="btn ghost"')}</div></div>` });
 
